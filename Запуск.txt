@@ -1,0 +1,17 @@
+Лабораторная работа № 1, вариант 14. Нужен Python 3.14.
+
+Windows, команды выполняются в этой папке:
+
+  python -m venv venv
+  venv\Scripts\activate
+  pip install -r requirements.txt
+  cd flaskapp
+  python some_app.py
+
+После запуска открыть в браузере http://127.0.0.1:5000
+Проверка: в другом окне активировать venv и в папке flaskapp
+выполнить python client.py
+Unit-тесты: в папке flaskapp выполнить python -m pytest -v my_tests.py
+
+Linux (после создания venv и pip install -r requirements.txt):
+  cd flaskapp && sh st.sh

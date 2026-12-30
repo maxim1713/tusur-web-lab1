@@ -1,0 +1,15 @@
+# Настройки размещения на render.com
+services:
+  - type: web
+    name: tusur-web-lab1
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --chdir flaskapp --bind 0.0.0.0:$PORT wsgi:app
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.14.10
+      # случайный ключ создает сам Render
+      - key: SECRET_KEY
+        generateValue: true

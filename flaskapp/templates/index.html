@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+<p>Картинка делится на четыре части, и они сдвигаются по часовой стрелке.</p>
+
+<form method="post" enctype="multipart/form-data">
+  <!-- скрытое поле, защищает форму от подделки запроса -->
+  {{ form.csrf_token }}
+  {% if form.csrf_token.errors %}
+    <p class="error">Страница устарела, отправьте форму еще раз</p>
+  {% endif %}
+
+  <!-- поля выводятся вместе с сообщениями об ошибках -->
+  <p>{{ form.upload.label }}<br>{{ form.upload(accept=".jpg,.jpeg,.png") }}</p>
+  {% for error in form.upload.errors %}
+    <p class="error">{{ error }}</p>
+  {% endfor %}
+
+  <p><img src="{{ url_for('captcha_image') }}" alt="Капча"
+          width="200" height="70"></p>
+  <p>{{ form.answer.label }}<br>{{ form.answer(autocomplete="off") }}</p>
+  {% for error in form.answer.errors %}
+    <p class="error">{{ error }}</p>
+  {% endfor %}
+
+  <p>{{ form.submit }}</p>
+</form>
+
+<!-- результат появляется после отправки формы -->
+{% if result %}
+<div class="images">
+  <div>
+    <h2>Исходная картинка</h2>
+    <img src="{{ result.source }}" alt="Исходная картинка">
+  </div>
+  <div>
+    <h2>Новая картинка</h2>
+    <img src="{{ result.shifted }}" alt="Новая картинка">
+  </div>
+</div>
+<h2>Распределение цветов исходной картинки</h2>
+<img src="{{ result.plot }}" alt="График распределения цветов">
+{% endif %}
+{% endblock %}

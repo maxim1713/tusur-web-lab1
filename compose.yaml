@@ -1,0 +1,21 @@
+# Запуск на сервере: docker compose up -d --build
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    # порт доступен только самому серверу, снаружи запросы принимает nginx
+    ports:
+      - "127.0.0.1:18101:5000"
+    # SECRET_KEY, файл создается на сервере
+    env_file: .env
+    # ограничения: файлы только для чтения, без прав root, предел памяти
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 300m
+    cpus: 0.5
+    pids_limit: 64
